@@ -1,0 +1,28 @@
+{
+  "appId": "com.fluxocaixa.app",
+  "productName": "FluxoCaixa",
+  "files": [
+    "electron/**/*",
+    "src/**/*",
+    "package.json"
+  ],
+  "directories": {
+    "output": "../dist"
+  },
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "forceCodeSigning": false,
+
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "shortcutName": "FluxoCaixa",
+    "createDesktopShortcut": true
+  }
+}

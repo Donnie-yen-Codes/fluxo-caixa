@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FluxoCaixa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <svg class="brand-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3.33 0 5.2 1.4 6 2.38M12 22c3.33 0 5.2-1.4 6-2.38M3 12c0-3.33 1.4-5.2 2.38-6M22 12c0 3.33-1.4 5.2-2.38 6M19.5 4.5l-11 11"/></svg>
+        <span>FluxoCaixa</span>
+      </div>
+      <form id="novo-lancamento" class="form-card">
+        <label class="form-label">Novo lançamento</label>
+        <div class="segmented">
+          <button type="button" class="seg-btn active" data-tipo="receita">Receita</button>
+          <button type="button" class="seg-btn" data-tipo="despesa">Despesa</button>
+        </div>
+        <label class="form-label">Valor</label>
+        <input type="number" id="valor" class="input" step="0.01" min="0" placeholder="0,00" required/>
+        <label class="form-label">Descrição</label>
+        <input type="text" id="descricao" class="input" placeholder="Ex: Salário do mês" required/>
+        <label class="form-label">Categoria</label>
+        <select id="categoria" class="input">
+          <option>Salário</option>
+          <option>Freelance</option>
+          <option>Investimentos</option>
+          <option>Alimentação</option>
+          <option>Moradia</option>
+          <option>Transporte</option>
+          <option>Lazer</option>
+          <option>Saúde</option>
+        </select>
+        <label class="form-label">Data</label>
+        <input type="date" id="data" class="input" required/>
+        <button type="submit" class="btn-primary">Registrar</button>
+      </form>
+      <div class="footer-actions">
+        <button type="button" id="exportar-csv" class="btn-export">Exportar CSV</button>
+      </div>
+    </aside>
+
+    <main class="panel">
+      <header class="panel-header">
+        <div class="kpi-row">
+          <div class="kpi">
+            <span class="kpi-label">Saldo atual</span>
+            <span class="kpi-value money" id="saldo-total">R$ 0,00</span>
+          </div>
+          <div class="kpi kpi-positive">
+            <span class="kpi-label">Entradas</span>
+            <span class="kpi-value money" id="saldo-entrada">R$ 0,00</span>
+          </div>
+          <div class="kpi kpi-negative">
+            <span class="kpi-label">Saídas</span>
+            <span class="kpi-value money" id="saldo-saida">R$ 0,00</span>
+          </div>
+        </div>
+        <div class="comprometimento">
+          <span class="comp-label">Comprometimento com despesas</span>
+          <div class="comp-bar">
+            <div class="comp-fill" id="comp-fill"></div>
+          </div>
+          <span class="comp-percent" id="comp-percent">0%</span>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="search" id="busca" class="search-input" placeholder="Buscar lançamentos"/>
+        </div>
+        <div class="tabs">
+          <button type="button" class="tab active" data-filtro="todas">Todas</button>
+          <button type="button" class="tab" data-filtro="receitas">Receitas</button>
+          <button type="button" class="tab" data-filtro="saidas">Saídas</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Descrição</th>
+              <th>Categoria</th>
+              <th>Data</th>
+              <th>Valor</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-lancamentos"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
